@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career Services | CodedockStudio</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Exo+2:wght@400;600&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<!-- GSAP Animations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<style>
+body, html { margin:0; padding:0; font-family:'Exo 2', sans-serif; background:#0f0f0f; color:#ccc; }
+a { color:#0ff; text-decoration:none; }
+
+/* Header */
+header { padding:20px 40px; display:flex; align-items:center; justify-content:space-between; background:#111; }
+header .logo img { height:50px; }
+
+/* Hero */
+.hero { position:relative; width:100%; height:300px; display:flex; align-items:center; justify-content:center; text-align:center; overflow:hidden; background:#111; }
+.hero video { position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; z-index:1; opacity:0.5; }
+.hero .content { position:relative; z-index:2; }
+.hero h1 { font-size:36px; color:#0ff; margin-bottom:10px; }
+.hero p { font-size:18px; color:#ccc; }
+
+/* Section */
+.section { padding:50px 20px; max-width:1200px; margin:0 auto; }
+.section h2 { font-size:32px; color:#0ff; margin-bottom:10px; text-align:center; }
+.section p.subtitle { text-align:center; color:#aaa; margin-bottom:30px; }
+
+/* Filter */
+.filter-container { display:flex; justify-content:center; align-items:center; gap:20px; margin-bottom:20px; flex-wrap:wrap; }
+.filter-container label { color:#0ff; font-weight:bold; }
+.filter-container select { padding:8px 12px; border-radius:6px; border:none; background:#111; color:#0ff; font-weight:bold; cursor:pointer; }
+
+/* Grid */
+.career-grid { display:grid; gap:20px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+.career-card { background:#111; border:2px solid #0ff; border-radius:12px; overflow:hidden; transition:0.3s; cursor:pointer; padding:10px; }
+.career-card:hover { transform:translateY(-5px); box-shadow:0 0 25px rgba(0,255,255,0.5); }
+.career-card img, .career-card video { width:100%; height:150px; object-fit:cover; border-bottom:2px solid #0ff; }
+.career-card h4 { font-size:20px; color:#0ff; margin:10px 0 5px 0; }
+.career-card p { font-size:14px; color:#ccc; }
+
+/* Text-Based Packages */
+.text-card { background:#111; border:2px solid #0ff; border-radius:12px; padding:30px 20px; text-align:center; margin-bottom:20px; }
+.text-card h3 { font-size:24px; color:#0ff; margin-bottom:10px; }
+.text-card p { font-size:16px; color:#ccc; line-height:1.6; }
+.text-card button { margin-top:15px; padding:10px 20px; border:none; border-radius:6px; background:#0ff; color:#000; font-weight:bold; cursor:pointer; transition:0.3s; }
+.text-card button:hover { background:#00cccc; }
+
+/* Footer */
+footer { padding:20px 40px; text-align:center; color:#777; border-top:1px solid #222; }
+
+/* Modal */
+.modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(20,20,20,0.95); justify-content:center; align-items:center; z-index:9999; padding:20px; overflow:auto; }
+.modal img, .modal video { max-width:90%; max-height:80%; border-radius:10px; }
+.modal-close { position:fixed; top:20px; right:20px; font-size:28px; font-weight:bold; color:#0ff; cursor:pointer; }
+
+/* Responsive */
+@media (max-width:768px) {
+  .hero h1 { font-size:28px; }
+  .hero p { font-size:16px; }
+  .career-card img, .career-card video { height:120px; }
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <a href="index.html" class="logo">
+    <img src="assets/images/logo.png" alt="CreatordockStudio Logo">
+  </a>
+  <nav class="nav">
+    <ul class="nav-menu">
+      <li><a href="index.html" >Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="services.html"class="active">Services</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <video src="assets/videos/hero-career.mp4" autoplay muted loop></video>
+  <div class="content">
+    <h1>Career Services 🧑‍💼</h1>
+    <p>Professional resume, portfolio, cover letters, and LinkedIn optimization.</p>
+  </div>
+</section>
+
+<!-- Career Services Grid -->
+<section class="section">
+  <h2>Our Services</h2>
+  <p class="subtitle">
+    We help students and professionals build strong career foundations through expertly crafted resumes and portfolios. 
+    Our team provides personalized cover letter assistance and LinkedIn profile optimization to make your profile stand out. 
+    Each service is designed to highlight your skills and achievements effectively, increasing your chances of landing interviews. 
+    Even as a startup, we prioritize quality and professional standards to support your career growth. 
+    While we are preparing sample templates and real client success stories, our offerings are ready to help you advance professionally.
+  </p>
+
+  <div class="filter-container">
+    <label for="careerFilter">Filter:</label>
+    <select id="careerFilter">
+      <option value="all">All</option>
+      <option value="resume">Resume Writing</option>
+      <option value="cover">Cover Letter</option>
+      <option value="portfolio">Portfolio Setup</option>
+      <option value="linkedin">LinkedIn Optimization</option>
+    </select>
+    <span id="filterDesc">Showing all services</span>
+  </div>
+
+  <!-- <div class="career-grid" id="careerGrid"> -->
+    <!-- Resume -->
+    <!-- <div class="career-card" data-type="resume">
+      <img src="assets/images/resume1.png" alt="Resume Example">
+      <h4>Resume Writing</h4>
+      <p>Professional resumes tailored to your industry and profile.</p>
+    </div> -->
+
+    <!-- Cover Letter -->
+    <!-- <div class="career-card" data-type="cover">
+      <img src="assets/images/cover1.png" alt="Cover Letter">
+      <h4>Cover Letter Creation</h4>
+      <p>Personalized cover letters that impress recruiters.</p>
+    </div> -->
+
+    <!-- Portfolio Setup -->
+    <!-- <div class="career-card" data-type="portfolio">
+      <img src="assets/images/portfolio1.png" alt="Portfolio">
+      <h4>Portfolio Website</h4>
+      <p>Create and showcase your work online professionally.</p>
+    </div>
+
+    <!-- LinkedIn Optimization -->
+    <!-- <div class="career-card" data-type="linkedin">
+      <img src="assets/images/linkedin1.png" alt="LinkedIn">
+      <h4>LinkedIn Optimization</h4>
+      <p>Optimized LinkedIn profile for maximum visibility and engagement.</p>
+    </div> -->
+  </div>
+</section>
+
+<!-- Full Career Package -->
+<section class="section">
+  <div class="text-card">
+    <h3>Complete Career Package</h3>
+    <p>Get a full set of professional services including resume, cover letter, portfolio setup, and LinkedIn optimization to boost your career opportunities.</p>
+    <button onclick="window.location.href='contact.html'">Contact Us</button>
+  </div>
+</section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-links">
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Contact Info</h4>
+        <p>Email: <a href="mailto:creatordockstudio@gmail.com">creatordockstudio@gmail.com </a></p>
+        <p>Phone: <a href="tel:+919518908815">+91 9518908815</a></p>
+      </div>
+      <div class="footer-section">
+        <h4>Follow Us</h4>
+        <div class="social-icons">
+          <a href="https://instagram.com/creatordockstudio" target="_blank" rel="noopener noreferrer">
+          <img src="assets/images/instagram.png" alt="Instagram">
+          </a>
+          <a href="https://wa.me/919518974509?text=Hello,%20I%20am%20interested%20in%20your%20digital%20services.%20Can%20you%20help%20me%3F" 
+          target="_blank" rel="noopener noreferrer">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-whatsapp" viewBox="0 0 16 16">
+          <path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/>
+          </svg>
+          </a>
+          </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 CreatordockStudio. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+<!-- Modal -->
+<div class="modal" id="careerModal">
+  <span class="modal-close" id="modalClose">&times;</span>
+  <img id="modalImg" src="" alt="Preview">
+</div>
+
+<script>
+// Filter
+const careerFilter = document.getElementById('careerFilter');
+const careerDesc = document.getElementById('filterDesc');
+const careerGrid = document.getElementById('careerGrid');
+const careerCards = careerGrid.querySelectorAll('.career-card');
+
+careerFilter.addEventListener('change', () => {
+  const value = careerFilter.value;
+  careerCards.forEach(card => {
+    const type = card.dataset.type;
+    card.style.display = (value==='all' || type===value) ? 'block':'none';
+  });
+  careerDesc.textContent = value==='all' ? 'Showing all services' : `Showing ${value} services`;
+});
+
+// Modal
+const careerModal = document.getElementById('careerModal');
+const modalImg = document.getElementById('modalImg');
+const modalClose = document.getElementById('modalClose');
+
+careerCards.forEach(card => {
+  card.addEventListener('click', () => {
+    modalImg.src = card.querySelector('img').src;
+    careerModal.style.display='flex';
+  });
+});
+
+modalClose.addEventListener('click', () => {
+  careerModal.style.display='none';
+  modalImg.src='';
+});
+
+window.addEventListener('click', (e) => {
+  if(e.target===careerModal){
+    careerModal.style.display='none';
+    modalImg.src='';
+  }
+});
+</script>
+<script defer src="hamburger.js"></script>
+</body>
+</html>

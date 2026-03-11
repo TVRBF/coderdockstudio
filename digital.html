@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Accounts Handling & Setup | CodedockStudio</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Exo+2:wght@400;600&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<!-- GSAP Animations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<style>
+body, html { margin:0; padding:0; font-family:'Exo 2', sans-serif; background:#0f0f0f; color:#ccc; }
+a { color:#0ff; text-decoration:none; }
+
+/* Header */
+header { padding:20px 40px; display:flex; align-items:center; justify-content:space-between; background:#111; }
+header .logo img { height:50px; }
+
+/* Hero */
+.hero { position:relative; width:100%; height:300px; display:flex; align-items:center; justify-content:center; text-align:center; overflow:hidden; background:#111; }
+.hero video { position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; z-index:1; opacity:0.5; }
+.hero .content { position:relative; z-index:2; }
+.hero h1 { font-size:36px; color:#0ff; margin-bottom:10px; }
+.hero p { font-size:18px; color:#ccc; }
+
+/* Section */
+.section { padding:50px 20px; max-width:900px; margin:0 auto; }
+.section h2 { font-size:32px; color:#0ff; margin-bottom:20px; text-align:center; }
+.sub-service { background:#111; border:2px solid #0ff; border-radius:12px; padding:25px 20px; margin-bottom:20px; transition:0.3s; }
+.sub-service:hover { box-shadow:0 0 25px rgba(0,255,255,0.4); transform:translateY(-5px); }
+.sub-service h3 { font-size:22px; color:#0ff; margin-bottom:10px; }
+.sub-service p { font-size:15px; color:#ccc; line-height:1.6; }
+.sub-service ul { list-style:disc inside; color:#ccc; margin-bottom:10px; }
+
+/* CTA */
+.cta-card { background:#111; border:2px solid #0ff; border-radius:12px; padding:30px 20px; text-align:center; margin-bottom:50px; }
+.cta-card h3 { font-size:24px; color:#0ff; margin-bottom:10px; }
+.cta-card p { font-size:16px; color:#ccc; line-height:1.6; }
+.cta-card button { margin-top:15px; padding:10px 20px; border:none; border-radius:6px; background:#0ff; color:#000; font-weight:bold; cursor:pointer; transition:0.3s; }
+.cta-card button:hover { background:#00cccc; }
+
+/* Footer */
+footer { padding:20px 40px; text-align:center; color:#777; border-top:1px solid #222; }
+
+/* Responsive */
+@media (max-width:768px) {
+  .hero h1 { font-size:28px; }
+  .hero p { font-size:16px; }
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <a href="index.html" class="logo">
+    <img src="assets/images/logo.png" alt="CreatordockStudio Logo">
+  </a>
+  <nav class="nav">
+    <ul class="nav-menu">
+      <li><a href="index.html" >Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="services.html"class="active">Services</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <video src="assets/videos/hero-digital.mp4" autoplay muted loop></video>
+  <div class="content">
+    <h1>Digital Accounts Handling & Setup 🌐</h1>
+    <p>Professional account setup, optimization, and management for Instagram, LinkedIn, GitHub, and more.</p>
+  </div>
+</section>
+
+<!-- Sub-Services -->
+<section class="section">
+  <h2>Our Sub-Services</h2>
+
+  <div class="sub-service">
+    <h3>Instagram Account Handling</h3>
+    <p>We manage your Instagram account professionally including posts, reels, captions, and engagement.</p>
+  </div>
+
+  <div class="sub-service">
+    <h3>LinkedIn Profile Setup</h3>
+    <p>Create a professional LinkedIn profile optimized for recruiters and networking opportunities.</p>
+  </div>
+
+  <div class="sub-service">
+    <h3>GitHub Portfolio Setup</h3>
+    <p>We help students and professionals build an impressive GitHub portfolio showcasing projects effectively.</p>
+  </div>
+
+  <div class="sub-service">
+    <h3>Email Setup & Branding</h3>
+    <p>Professional email setup with custom branding to ensure your communication looks authentic and official.</p>
+  </div>
+
+  <div class="sub-service">
+    <h3>Social Media Account Setup</h3>
+    <p>We create and configure your accounts across multiple platforms ensuring consistency and branding.</p>
+  </div>
+</section>
+
+<!-- Complete Package -->
+<section class="section">
+  <div class="cta-card">
+    <h3>Complete Digital Account Package</h3>
+    <p>All-in-one service covering Instagram, LinkedIn, GitHub, email, and social media account setup and management for individuals and businesses.</p>
+    <button onclick="window.location.href='contact.html'">Contact Us</button>
+  </div>
+</section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-links">
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Contact Info</h4>
+        <p>Email: <a href="mailto:creatordockstudio@gmail.com">creatordockstudio@gmail.com </a></p>
+        <p>Phone: <a href="tel:+919518908815">+91 9518908815</a></p>
+      </div>
+      <div class="footer-section">
+        <h4>Follow Us</h4>
+        <div class="social-icons">
+          <a href="https://instagram.com/creatordockstudio" target="_blank" rel="noopener noreferrer">
+          <img src="assets/images/instagram.png" alt="Instagram">
+          </a>
+          <a href="https://wa.me/919518974509?text=Hello,%20I%20am%20interested%20in%20your%20digital%20services.%20Can%20you%20help%20me%3F" 
+          target="_blank" rel="noopener noreferrer">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-whatsapp" viewBox="0 0 16 16">
+          <path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/>
+          </svg>
+          </a>
+          </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 CreatordockStudio. All Rights Reserved.</p>
+    </div>
+  </footer>
+<script defer src="hamburger.js"></script>
+</body>
+</html>

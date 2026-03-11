@@ -1,0 +1,63 @@
+/* Default nav for desktop */
+.nav-menu {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+}
+
+/* Hamburger icon */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+}
+
+.hamburger span {
+  display: block;
+  width: 25px;
+  height: 3px;
+  background: #0ff;
+  transition: all 0.3s ease;
+}
+
+/* Hamburger active animation */
+.hamburger.active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* Mobile styles */
+@media (max-width: 992px) {
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-menu {
+    position: absolute;
+    top: 70px; /* adjust to header height */
+    right: 20px;
+    background: #111;
+    flex-direction: column;
+    width: 200px;
+    padding: 15px;
+    gap: 15px;
+    border-radius: 8px;
+    display: none; /* hide initially */
+    z-index: 1000;
+  }
+
+  .nav-menu.active {
+    display: flex;
+  }
+
+  .nav-menu li a {
+    color: #ccc;
+    font-weight: 500;
+  }
+}

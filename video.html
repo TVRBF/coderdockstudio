@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video & Content Creation | CodedockStudio</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Exo+2:wght@400;600&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<!-- GSAP Animations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<style>
+/* ===== Reset & Fonts ===== */
+body, html { margin:0; padding:0; font-family: 'Exo 2', sans-serif; background:#0f0f0f; color:#ccc; }
+a { color:#0ff; text-decoration:none; }
+
+/* ===== Header ===== */
+header { padding:20px 40px; display:flex; align-items:center; justify-content:space-between; background:#111; }
+header .logo img { height:50px; }
+
+/* ===== Hero Section ===== */
+.hero { position:relative; width:100%; height:300px; display:flex; align-items:center; justify-content:center; text-align:center; overflow:hidden; }
+.hero video { position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; z-index:1; opacity:0.5; }
+.hero .content { position:relative; z-index:2; }
+.hero h1 { font-size:36px; color:#0ff; margin-bottom:10px; }
+.hero p { font-size:18px; color:#ccc; }
+
+/* ===== Videos Section ===== */
+.section { padding:50px 20px; max-width:1200px; margin:0 auto; }
+.section h2 { font-size:32px; color:#0ff; margin-bottom:10px; text-align:center; }
+.section p.subtitle { text-align:center; color:#aaa; margin-bottom:30px; }
+
+/* Filter Dropdown */
+.filter-container { display:flex; justify-content:center; align-items:center; gap:20px; margin-bottom:20px; flex-wrap:wrap; }
+.filter-container label { color:#0ff; font-weight:bold; }
+.filter-container select { padding:8px 12px; border-radius:6px; border:none; background:#111; color:#0ff; font-weight:bold; cursor:pointer; }
+
+/* Videos Grid */
+.videos-grid { display:grid; gap:20px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+.video-card { background:#111; border:2px solid #0ff; border-radius:12px; overflow:hidden; transition:0.3s; cursor:pointer; }
+.video-card:hover { transform:translateY(-5px); box-shadow:0 0 25px rgba(0,255,255,0.5); }
+.video-card video { width:100%; height:180px; object-fit:cover; display:block; }
+.video-card .info { padding:10px; }
+.video-card .info h4 { font-size:20px; color:#0ff; margin-bottom:5px; }
+.video-card .info p { font-size:14px; color:#ccc; }
+
+/* Modal */
+.modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(20,20,20,0.95); justify-content:center; align-items:center; z-index:9999; padding:20px; overflow:auto; }
+.modal video { max-width:90%; max-height:80%; border-radius:10px; }
+.modal-close { position:fixed; top:20px; right:20px; font-size:28px; font-weight:bold; color:#0ff; cursor:pointer; }
+
+/* Text-Based Section Cards */
+.text-card { background:#111; border:2px solid #0ff; border-radius:12px; padding:30px 20px; text-align:center; margin-bottom:20px; }
+.text-card h3 { font-size:24px; color:#0ff; margin-bottom:10px; }
+.text-card p { font-size:16px; color:#ccc; line-height:1.6; }
+.text-card button { margin-top:15px; padding:10px 20px; border:none; border-radius:6px; background:#0ff; color:#000; font-weight:bold; cursor:pointer; transition:0.3s; }
+.text-card button:hover { background:#00cccc; }
+
+/* Footer */
+footer { padding:20px 40px; text-align:center; color:#777; border-top:1px solid #222; }
+
+/* Responsive */
+@media (max-width:768px) {
+  .hero h1 { font-size:28px; }
+  .hero p { font-size:16px; }
+  .video-card video { height:150px; }
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <a href="index.html" class="logo">
+    <img src="assets/images/logo.png" alt="CreatordockStudio Logo">
+  </a>
+  <nav class="nav">
+    <ul class="nav-menu">
+      <li><a href="index.html" >Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="services.html"class="active">Services</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+  <video src="assets/images/editing.mp4" autoplay muted loop></video>
+  <div class="content">
+    <h1>Video & Content Creation 🎬</h1>
+    <p>Professional video solutions for YouTube, Instagram, TikTok, and more</p>
+  </div>
+</section>
+
+<!-- Videos Section -->
+<section class="section">
+  <h2>Our Videos</h2>
+  <p class="subtitle">Explore our video editing services. Click a video to preview full screen.</p>
+
+  <div class="filter-container">
+    <label for="videoFilter">Filter:</label>
+    <select id="videoFilter">
+      <option value="all">Off (All)</option>
+      <option value="landscape">Landscape 16:9</option>
+      <option value="portrait">Portrait 9:16</option>
+    </select>
+    <span id="filterDesc">Showing all videos</span>
+  </div>
+
+  <div class="videos-grid" id="videosGrid">
+    <!-- Landscape Video -->
+    <!-- <div class="video-card" data-type="landscape">
+      <video src="assets/images/editing.mp4" muted></video>
+      <div class="info">
+        <h4>YouTube Video Editing</h4>
+        <p>Full editing, intros/outros, captions, and optimization for YouTube.</p>
+      </div>
+    </div> -->
+    <!-- Portrait Video -->
+    <div class="video-card" data-type="portrait">
+      <video src="assets/DEMO/Reel NO 1.mp4" muted></video>
+      <div class="info">
+        <h4>YouTube Creator Reel</h4>
+        <p>Engaging reel edit for a content creator, designed to highlight personality and keep viewers hooked.</p>
+      </div>
+    </div>
+    <div class="video-card" data-type="portrait">
+      <video src="assets/DEMO/Promotional video.mp4" muted></video>
+      <div class="info">
+        <h4>Promotional Tower Edit</h4>
+        <p>Short promotional edit highlighting the tower and its features.</p>
+      </div>
+    </div>  
+    <div class="video-card" data-type="portrait">
+      <video src="assets/DEMO/Promotion No.3.mp4" muted></video>
+      <div class="info">
+        <h4>Cove Cafe Ambience Edit</h4>
+        <p>Highlighting the cozy atmosphere and aesthetic of the cafe.</p>
+      </div>
+    </div> 
+    <div class="video-card" data-type="portrait">
+      <video src="assets/DEMO/Promotional video1.mp4" muted></video>
+      <div class="info">
+        <h4>Cove Cafe Promo Edit</h4>
+        <p>Short promotional edit showcasing the cafe’s vibe and atmosphere.</p>
+      </div>
+    </div>  
+   
+    <!-- Mixed Video -->
+      <!-- <div class="video-card" data-type="mixed">
+        <video src="assets/images/web.mp4" muted></video>
+        <div class="info">
+          <h4>Short-form Edits</h4>
+          <p>Both portrait and landscape content handled perfectly.</p>
+        </div>
+      </div>
+    </div> -->
+</section>
+
+<!-- Subtitles / Captions Section -->
+<section class="section">
+  <div class="text-card">
+    <h3>Subtitles / Captions</h3>
+    <p>Professional subtitles, captions, and text overlays for all videos. Easily readable and synchronized with the content.</p>
+  </div>
+</section>
+
+<!-- YouTube Starter Package Section -->
+<section class="section">
+  <div class="text-card">
+    <h3>YouTube Starter Package</h3>
+    <p>Full channel management: content creation, scheduling, thumbnails, optimization, and guidance to grow your YouTube channel.</p>
+    <button onclick="window.location.href='contact.html'">Contact Us</button>
+  </div>
+</section>
+
+<!-- Footer -->
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-links">
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Contact Info</h4>
+        <p>Email: <a href="mailto:creatordockstudio@gmail.com">creatordockstudio@gmail.com </a></p>
+        <p>Phone: <a href="tel:+919518908815">+91 9518908815</a></p>
+      </div>
+      <div class="footer-section">
+        <h4>Follow Us</h4>
+        <div class="social-icons">
+          <a href="https://instagram.com/creatordockstudio" target="_blank" rel="noopener noreferrer">
+          <img src="assets/images/instagram.png" alt="Instagram">
+          </a>
+          <a href="https://wa.me/919518974509?text=Hello,%20I%20am%20interested%20in%20your%20digital%20services.%20Can%20you%20help%20me%3F" 
+          target="_blank" rel="noopener noreferrer">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-whatsapp" viewBox="0 0 16 16">
+          <path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/>
+          </svg>
+          </a>
+          </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 CreatordockStudio. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+<!-- Video Modal -->
+<div class="modal" id="videoModal">
+  <span class="modal-close" id="modalClose">&times;</span>
+  <video id="modalVideo" controls></video>
+</div>
+
+<script>
+// Filter functionality
+const videoFilter = document.getElementById('videoFilter');
+const filterDesc = document.getElementById('filterDesc');
+const videosGrid = document.getElementById('videosGrid');
+const videoCards = videosGrid.querySelectorAll('.video-card');
+
+videoFilter.addEventListener('change', () => {
+  const value = videoFilter.value;
+  videoCards.forEach(card => {
+    const type = card.dataset.type;
+    if(value === 'all' || type === value || type === 'mixed') card.style.display='block';
+    else card.style.display='none';
+  });
+  if(value==='all') filterDesc.textContent="Showing all videos";
+  else if(value==='landscape') filterDesc.textContent="Showing landscape 16:9 videos";
+  else if(value==='portrait') filterDesc.textContent="Showing portrait 9:16 videos";
+});
+
+// Video modal functionality
+const modal = document.getElementById('videoModal');
+const modalVideo = document.getElementById('modalVideo');
+const modalClose = document.getElementById('modalClose');
+
+videoCards.forEach(card => {
+  const vid = card.querySelector('video');
+  card.addEventListener('click', () => {
+    modal.style.display = 'flex';
+    modalVideo.src = vid.src;
+    modalVideo.play();
+  });
+});
+
+modalClose.addEventListener('click', () => {
+  modal.style.display = 'none';
+  modalVideo.pause();
+  modalVideo.src='';
+});
+
+window.addEventListener('click', (e) => {
+  if(e.target === modal){
+    modal.style.display = 'none';
+    modalVideo.pause();
+    modalVideo.src='';
+  }
+});
+</script>
+<script defer src="hamburger.js"></script>
+</body>
+</html>
